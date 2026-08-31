@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JS → REACT READY</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-theme="dark">
+
+  <div class="container">
+    <nav>
+      <div class="logo">⚡ JS → REACT READY</div>
+      <div class="controls">
+        <input type="text" id="search-input" class="search-bar" placeholder="Search concepts or projects...">
+        <button id="theme-toggle" class="theme-toggle">🌓</button>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <h1>JS → REACT READY</h1>
+      <p>30 DAYS. 21 CORE CONCEPTS. 10 PROJECTS. ONE GOAL.<br>Master JavaScript. Unlock React.</p>
+    </header>
+
+    <section class="progress-grid">
+      <div class="progress-card glass react-ready">
+        <h3>⚛️ React Readiness</h3>
+        <div class="progress-stats" id="react-readiness-score">0%</div>
+        <div class="progress-bar-container">
+          <div class="progress-bar" id="react-readiness-bar"></div>
+        </div>
+        <p style="color: var(--text-muted); font-size: 0.9rem;" id="react-readiness-text">You're building the foundation.</p>
+      </div>
+
+      <div class="progress-card glass">
+        <h3>JavaScript Progress</h3>
+        <div class="progress-stats" id="js-progress-score">0%</div>
+        <div class="progress-bar-container">
+          <div class="progress-bar" id="js-progress-bar"></div>
+        </div>
+        <p style="color: var(--text-muted); font-size: 0.9rem;" id="js-progress-text">0 / 21 Core Topics Mastered</p>
+      </div>
+
+      <div class="progress-card glass">
+        <h3>Timeline Progress</h3>
+        <div class="progress-stats" id="timeline-progress-score">Day 1</div>
+        <div class="progress-bar-container">
+          <div class="progress-bar" id="timeline-progress-bar"></div>
+        </div>
+        <p style="color: var(--text-muted); font-size: 0.9rem;" id="timeline-progress-text">0 / 10 Projects Completed</p>
+      </div>
+    </section>
+
+    <div class="dashboard-grid">
+      <section class="topics-section">
+        <div class="section-title">
+          <h2>🧠 Master Roadmap</h2>
+        </div>
+        <div class="filters" id="topics-filters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="status-0">Not Started</button>
+          <button class="filter-btn" data-filter="status-1">Learning</button>
+          <button class="filter-btn" data-filter="status-2">Mastered</button>
+        </div>
+        <div class="topic-list" id="topic-list-container">
+          <!-- Topics will be injected here via JS -->
+        </div>
+      </section>
+
+      <section class="projects-section">
+        <div class="section-title">
+          <h2>🚀 30 Days — 10 Projects</h2>
+        </div>
+        <div class="timeline" id="projects-timeline-container">
+          <!-- Projects will be injected here via JS -->
+        </div>
+      </section>
+    </div>
+
+    <!-- Achievements Section -->
+    <section class="achievements-section" style="margin-bottom: 4rem;">
+      <div class="section-title">
+        <h2>🏆 Achievements</h2>
+      </div>
+      <div class="achievements-grid" id="achievements-container">
+        <!-- Achievements will be injected here via JS -->
+      </div>
+    </section>
+
+    <!-- Final Assessment Section -->
+    <section class="final-assessment-section" id="final-assessment-section" style="display: none; margin-bottom: 4rem;">
+      <div class="section-title">
+        <h2 style="color: var(--success-color);">🚀 JAVASCRIPT JOURNEY COMPLETE</h2>
+      </div>
+      <div class="glass" style="padding: 2rem;">
+        <p style="margin-bottom: 2rem;">You didn't just check boxes. You built a JavaScript foundation. NEXT UNLOCK: ⚛️ REACT JS</p>
+        <h3>FINAL JAVASCRIPT ASSESSMENT</h3>
+        <div class="assessment-list" id="assessment-list-container" style="margin-top: 1rem; display: flex; flex-direction: column; gap: 0.5rem;">
+          <!-- Assessment items injected here -->
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Topic Detail Modal -->
+  <div class="modal-overlay" id="topic-modal">
+    <div class="modal-content glass">
+      <button class="close-modal" id="close-modal">&times;</button>
+      <div class="modal-header">
+        <h2 class="modal-title" id="modal-topic-name">Topic Name</h2>
+        <div style="display:flex; gap: 1rem; color: var(--text-muted); font-size: 0.9rem;">
+          <span id="modal-react-relevance">React Relevance: 🔥</span>
+          <span id="modal-project">Used In: Project X</span>
+        </div>
+      </div>
+      <div>
+        <h3>My Notes</h3>
+        <textarea id="modal-notes" class="notes-area" placeholder="Write what you learned here..."></textarea>
+        <button id="save-notes-btn" class="save-btn">Save Notes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Day Checklist Modal -->
+  <div class="modal-overlay" id="day-modal">
+    <div class="modal-content glass">
+      <button class="close-modal" id="close-day-modal">&times;</button>
+      <div class="modal-header">
+        <h2 class="modal-title" id="modal-day-name">DAY X</h2>
+        <p style="color: var(--text-muted);">Today's Mission</p>
+      </div>
+      <div id="day-checklist-container" style="display: flex; flex-direction: column; gap: 0.8rem; margin-top: 1rem;">
+        <!-- Checklist injected here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Achievement Toast Notification -->
+  <div id="achievement-toast" class="toast glass" style="display:none; position: fixed; bottom: 20px; right: 20px; padding: 1rem 1.5rem; border-left: 4px solid var(--warning-color); z-index: 1000;">
+    <h4 style="margin: 0; color: var(--warning-color);">🏆 Achievement Unlocked!</h4>
+    <p id="toast-desc" style="margin: 0; font-size: 0.9rem;"></p>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
